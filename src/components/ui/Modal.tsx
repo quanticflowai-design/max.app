@@ -29,13 +29,13 @@ export function Modal({ open, onClose, title, children, size = "md" }: ModalProp
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
       <div
         className={cn(
-          "relative bg-white rounded-t-2xl md:rounded-2xl w-full max-h-[90vh] overflow-y-auto animate-in fade-in slide-in-from-bottom-4 duration-200",
+          "relative bg-bg-card rounded-t-2xl md:rounded-2xl w-full max-h-[90vh] overflow-y-auto animate-in fade-in slide-in-from-bottom-4 duration-200",
           size === "sm" && "md:max-w-sm",
           size === "md" && "md:max-w-lg",
           size === "lg" && "md:max-w-2xl"
         )}
       >
-        <div className="sticky top-0 bg-white flex items-center justify-between px-5 py-4 border-b border-border rounded-t-2xl z-10">
+        <div className="sticky top-0 bg-bg-card flex items-center justify-between px-5 py-4 border-b border-border rounded-t-2xl z-10">
           <h2 className="text-lg font-semibold">{title}</h2>
           <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-bg transition-colors">
             <X size={20} className="text-text-secondary" />

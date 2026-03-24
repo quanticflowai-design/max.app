@@ -1,11 +1,11 @@
 "use client";
 
-import { Logo } from "@/components/ui/Logo";
+import { LogoFull, PoweredByQuantic } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import {
   ArrowRight, Wallet, BarChart3, Target, Building2, Shield, Smartphone,
-  CheckCircle2, TrendingUp, PieChart, Users, Zap,
+  CheckCircle2, Zap,
 } from "lucide-react";
 
 const features = [
@@ -43,16 +43,16 @@ const plans = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-bg-card">
       {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-border">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-bg-card/80 backdrop-blur-lg border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Logo size={30} />
+          <LogoFull height={36} />
           <div className="flex items-center gap-3">
-            <Link href="/dashboard" className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">
+            <Link href="/login" className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">
               Entrar
             </Link>
-            <Link href="/dashboard">
+            <Link href="/register">
               <Button size="sm">Começar grátis</Button>
             </Link>
           </div>
@@ -76,7 +76,7 @@ export default function LandingPage() {
             Simples, visual e poderosa.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link href="/dashboard">
+            <Link href="/register">
               <Button size="lg">
                 Começar grátis <ArrowRight size={18} />
               </Button>
@@ -113,18 +113,18 @@ export default function LandingPage() {
       <section id="features" className="py-20 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold mb-3">Tudo que você precisa</h2>
+            <h2 className="text-3xl font-bold text-text-primary mb-3">Tudo que você precisa</h2>
             <p className="text-text-secondary max-w-lg mx-auto">Uma plataforma completa para pessoa física e jurídica, com ferramentas profissionais e interface simples.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((f, i) => {
               const Icon = f.icon;
               return (
-                <div key={i} className="p-6 rounded-2xl border border-border hover:border-accent/30 hover:shadow-lg transition-all group">
+                <div key={i} className="p-6 rounded-2xl border border-border bg-bg-card hover:border-accent/30 hover:shadow-lg transition-all group">
                   <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors">
                     <Icon size={24} className="text-accent" />
                   </div>
-                  <h3 className="font-semibold text-lg mb-2">{f.title}</h3>
+                  <h3 className="font-semibold text-lg mb-2 text-text-primary">{f.title}</h3>
                   <p className="text-sm text-text-secondary">{f.description}</p>
                 </div>
               );
@@ -137,17 +137,17 @@ export default function LandingPage() {
       <section id="pricing" className="py-20 px-4 sm:px-6 bg-bg">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold mb-3">Planos simples e transparentes</h2>
+            <h2 className="text-3xl font-bold text-text-primary mb-3">Planos simples e transparentes</h2>
             <p className="text-text-secondary">Comece grátis e faça upgrade quando precisar.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {plans.map((plan, i) => (
               <div
                 key={i}
-                className={`p-6 rounded-2xl border-2 ${
+                className={`p-6 rounded-2xl border-2 bg-bg-card ${
                   plan.accent
-                    ? "border-accent bg-white shadow-xl scale-[1.02]"
-                    : "border-border bg-white"
+                    ? "border-accent shadow-xl scale-[1.02]"
+                    : "border-border"
                 }`}
               >
                 {plan.accent && (
@@ -155,20 +155,20 @@ export default function LandingPage() {
                     Mais popular
                   </div>
                 )}
-                <h3 className="text-xl font-bold">{plan.name}</h3>
+                <h3 className="text-xl font-bold text-text-primary">{plan.name}</h3>
                 <div className="mt-2 mb-5">
-                  <span className="text-3xl font-extrabold">{plan.price}</span>
+                  <span className="text-3xl font-extrabold text-text-primary">{plan.price}</span>
                   <span className="text-sm text-text-muted">{plan.period}</span>
                 </div>
                 <ul className="space-y-2.5 mb-6">
                   {plan.features.map((f, j) => (
-                    <li key={j} className="flex items-center gap-2 text-sm">
+                    <li key={j} className="flex items-center gap-2 text-sm text-text-primary">
                       <CheckCircle2 size={16} className="text-success flex-shrink-0" />
                       {f}
                     </li>
                   ))}
                 </ul>
-                <Link href="/dashboard">
+                <Link href="/register">
                   <Button
                     variant={plan.accent ? "primary" : "secondary"}
                     className="w-full"
@@ -185,11 +185,11 @@ export default function LandingPage() {
       {/* CTA */}
       <section className="py-20 px-4 sm:px-6">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Pronto para assumir o controle?</h2>
+          <h2 className="text-3xl font-bold text-text-primary mb-4">Pronto para assumir o controle?</h2>
           <p className="text-text-secondary mb-8 max-w-xl mx-auto">
             Comece a organizar suas finanças agora mesmo. É grátis, rápido e sem complicação.
           </p>
-          <Link href="/dashboard">
+          <Link href="/register">
             <Button size="lg">
               Criar conta grátis <ArrowRight size={18} />
             </Button>
@@ -199,11 +199,14 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer className="border-t border-border py-8 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <Logo size={24} />
-          <p className="text-xs text-text-muted">
-            &copy; 2026 MAX.APP. Todos os direitos reservados.
-          </p>
+        <div className="max-w-6xl mx-auto flex flex-col items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between w-full gap-4">
+            <LogoFull height={28} />
+            <p className="text-xs text-text-muted">
+              &copy; 2026 MAX.APP. Todos os direitos reservados.
+            </p>
+          </div>
+          <PoweredByQuantic />
         </div>
       </footer>
     </div>

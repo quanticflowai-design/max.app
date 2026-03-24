@@ -1,43 +1,58 @@
 "use client";
 
-export function Logo({ size = 32, white = false }: { size?: number; white?: boolean }) {
-  const color = white ? "#FFFFFF" : "#4F6EF7";
-  const textColor = white ? "#FFFFFF" : "#1A1F36";
+import Image from "next/image";
 
+// Logo completo com texto MAX.APP (fundo escuro)
+export function LogoFull({ height = 48 }: { height?: number }) {
   return (
-    <div className="flex items-center gap-2">
-      <svg width={size} height={size} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="40" height="40" rx="10" fill={color} />
-        <path
-          d="M10 28L15 12H18L22 22L26 12H29L20 32L10 28Z"
-          fill="white"
-          opacity="0.9"
-        />
-        <path
-          d="M14 26L20 10L26 26"
-          stroke="white"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-        />
-        <path
-          d="M16.5 20H23.5"
-          stroke="white"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M20 10L28 18"
-          stroke="white"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          opacity="0.7"
-        />
-      </svg>
-      <span className="font-bold text-lg tracking-tight" style={{ color: textColor }}>
-        MAX<span style={{ color }}>.APP</span>
-      </span>
+    <Image
+      src="/logos/logo-full.png"
+      alt="MAX.APP"
+      width={Math.round(height * 2.5)}
+      height={height}
+      className="object-contain"
+      priority
+    />
+  );
+}
+
+// Logo simplificado — apenas M com seta (fundo escuro)
+export function LogoIcon({ size = 32 }: { size?: number }) {
+  return (
+    <Image
+      src="/logos/logo-icon.png"
+      alt="MAX.APP"
+      width={Math.round(size * 1.5)}
+      height={size}
+      className="object-contain"
+    />
+  );
+}
+
+// Logo padrão — alias para LogoFull
+export function Logo({ size = 32 }: { size?: number; white?: boolean }) {
+  return <LogoFull height={size} />;
+}
+
+// Logo Quantic para "powered by"
+export function QuanticLogo({ size = 24 }: { size?: number }) {
+  return (
+    <Image
+      src="/logos/quantic.png"
+      alt="Quantic"
+      width={size * 4}
+      height={size}
+      className="object-contain"
+    />
+  );
+}
+
+// "Powered by Quantic" — componente completo reutilizável
+export function PoweredByQuantic() {
+  return (
+    <div className="flex items-center justify-center gap-2 py-4">
+      <span className="text-sm text-text-muted">powered by</span>
+      <QuanticLogo size={22} />
     </div>
   );
 }

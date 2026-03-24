@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { getUser, getViewMode, setViewMode } from "@/lib/store";
 import { useStore } from "@/hooks/useStore";
 import { useState } from "react";
-import { Logo } from "@/components/ui/Logo";
+import { LogoFull } from "@/components/ui/Logo";
 import { NAV_ITEMS_PF, NAV_ITEMS_PJ } from "@/lib/constants";
 import { ViewMode } from "@/types";
 
@@ -36,8 +36,8 @@ export function MobileTopBar() {
 
   return (
     <>
-      <header className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white border-b border-border h-14 flex items-center justify-between px-4">
-        <Logo size={28} />
+      <header className="md:hidden fixed top-0 left-0 right-0 z-50 bg-bg-card border-b border-border h-14 flex items-center justify-between px-4">
+        <LogoFull height={28} />
         <div className="flex items-center gap-2">
           {isPJ && (
             <div className="flex bg-bg rounded-lg p-0.5 text-xs">
@@ -63,7 +63,7 @@ export function MobileTopBar() {
 
       {/* Full menu overlay */}
       {menuOpen && (
-        <div className="md:hidden fixed inset-0 z-40 bg-white pt-14 overflow-y-auto">
+        <div className="md:hidden fixed inset-0 z-40 bg-bg-card pt-14 overflow-y-auto">
           <nav className="p-4 space-y-1">
             {(viewMode === "pj" && isPJ ? NAV_ITEMS_PJ : NAV_ITEMS_PF).map((item) => (
               <Link
@@ -95,7 +95,7 @@ export function MobileBottomTabs() {
   const tabs = viewMode === "pj" && isPJ ? bottomTabsPJ : bottomTabs;
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-border">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-bg-card border-t border-border">
       <div className="flex items-center justify-around h-16 px-1">
         {tabs.map((tab) => {
           const Icon = tab.icon;

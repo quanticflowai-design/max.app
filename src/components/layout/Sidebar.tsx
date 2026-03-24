@@ -8,7 +8,7 @@ import {
   Activity, FileText, Users, Truck, Layers, PieChart,
   Settings, ChevronLeft, ChevronRight, LogOut,
 } from "lucide-react";
-import { Logo } from "@/components/ui/Logo";
+import { LogoFull, LogoIcon } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS_PF, NAV_ITEMS_PJ } from "@/lib/constants";
 import { getUser, getViewMode, setViewMode } from "@/lib/store";
@@ -58,9 +58,9 @@ export function Sidebar() {
       {/* Logo */}
       <div className={cn("flex items-center h-16 px-4", collapsed && "justify-center")}>
         {collapsed ? (
-          <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center font-bold text-sm">M</div>
+          <LogoIcon size={36} />
         ) : (
-          <Logo white />
+          <LogoFull height={32} />
         )}
       </div>
 

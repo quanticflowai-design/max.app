@@ -9,7 +9,7 @@ export function Header({ title }: { title: string }) {
   const user = useStore(getUser);
 
   return (
-    <header className="hidden md:flex items-center justify-between h-16 px-6 bg-white border-b border-border">
+    <header className="hidden md:flex items-center justify-between h-16 px-6 bg-bg-card border-b border-border">
       <h1 className="text-xl font-semibold text-text-primary">{title}</h1>
       <div className="flex items-center gap-3">
         {/* Search */}

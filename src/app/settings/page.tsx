@@ -5,10 +5,12 @@ import { Header } from "@/components/layout/Header";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { PoweredByQuantic } from "@/components/ui/Logo";
 import { useStore } from "@/hooks/useStore";
 import { getUser, updateUser } from "@/lib/store";
-import { User, Shield, Palette, Bell, CreditCard, LogOut } from "lucide-react";
+import { User, Shield, Palette, Bell, CreditCard, LogOut, Trash2 } from "lucide-react";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { UserPlan } from "@/types";
 
@@ -17,11 +19,16 @@ export default function SettingsPage() {
   const [name, setName] = useState(user.name);
   const [email, setEmail] = useState(user.email);
   const [saved, setSaved] = useState(false);
+  const router = useRouter();
 
   function handleSave() {
     updateUser({ name, email });
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
+  }
+
+  function handleLogout() {
+    router.push("/login");
   }
 
   return (
@@ -124,7 +131,7 @@ export default function SettingsPage() {
         {/* Danger zone */}
         <Card>
           <div className="flex items-center gap-3 mb-5">
-            <LogOut size={20} className="text-danger" />
+            <Trash2 size={20} className="text-danger" />
             <h3 className="text-base font-semibold text-danger">Zona de perigo</h3>
           </div>
           <div className="flex items-center justify-between">
@@ -146,6 +153,19 @@ export default function SettingsPage() {
             </Button>
           </div>
         </Card>
+
+        {/* Logout */}
+        <Card>
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center justify-center gap-3 py-3 text-danger font-medium hover:bg-danger/5 rounded-xl transition-all"
+          >
+            <LogOut size={20} />
+            Sair da conta
+          </button>
+        </Card>
+
+        {/* Powered by — já incluído no AppShell */}
       </div>
     </AppShell>
   );

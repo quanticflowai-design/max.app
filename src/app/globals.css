@@ -41,6 +41,25 @@
     background-color: var(--color-bg);
     color: var(--color-text-primary);
     min-height: 100vh;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  /* ===== DARK MODE via CSS custom properties override ===== */
+  html.dark {
+    --color-bg: #0F1117;
+    --color-bg-card: #1A1D2B;
+    --color-text-primary: #E2E8F0;
+    --color-text-secondary: #94A3B8;
+    --color-text-muted: #64748B;
+    --color-border: #2D3354;
+    --color-border-light: #1E2235;
+    --color-primary: #0F1117;
+    --color-primary-light: #1A1D2B;
+    --color-accent-light: #1E2547;
+    --color-success-light: #132A1B;
+    --color-danger-light: #2D1515;
+    --color-warning-light: #2D2410;
+    color-scheme: dark;
   }
 
   /* Scrollbar styling */
